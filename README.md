@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SiBunda
 
 **SiBunda** adalah aplikasi mobile Flutter berbasis Android yang berfungsi sebagai **Sistem Pakar Identifikasi Dini Risiko Kehamilan (Gangguan Kehamilan Berisiko)** menggunakan metode **Certainty Factor (CF)**. Aplikasi ini membantu ibu hamil melakukan skrining awal secara mandiri untuk mengenali tingkat risiko **Preeklamsia**, **Anemia Kehamilan**, dan **Diabetes Gestasional**, sekaligus mewaspadai **tanda bahaya kehamilan** yang memerlukan penanganan segera.
@@ -198,3 +199,22 @@ flutter build apk --release
 ## Dokumentasi Presentasi
 
 Untuk penjelasan teknis yang lebih mendalam—meliputi **diagram alur navigasi layar**, **daftar lengkap 24 gejala dan 3 gangguan kehamilan beserta bobot CF pakar**, serta **bedah kode baris demi baris rumus Certainty Factor** untuk kebutuhan presentasi mata kuliah Sistem Pakar—silakan baca [PENJELASAN_KODE.md](PENJELASAN_KODE.md).
+=======
+# sibunda
+
+A new Flutter project.
+
+## Getting Started
+
+This project is a starting point for a Flutter application.
+
+A few resources to get you started if this is your first Flutter project:
+
+- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
+- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
+- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+
+For help getting started with Flutter development, view the
+[online documentation](https://docs.flutter.dev/), which offers tutorials,
+samples, guidance on mobile development, and a full API reference.
+>>>>>>> 4700eb57301b64c09ade0d180cee905834cd562e
