@@ -287,6 +287,13 @@ class HistoryProvider extends ChangeNotifier {
     await _persist();
   }
 
+  Future<void> removeMany(Set<String> ids) async {
+    if (ids.isEmpty) return;
+    _items = _items.where((e) => !ids.contains(e.id)).toList();
+    notifyListeners();
+    await _persist();
+  }
+
   Future<void> clear() async {
     _items = [];
     notifyListeners();

@@ -168,28 +168,34 @@ class HomeScreen extends StatelessWidget {
                               ResultScreen(result: latest, fromHistory: true),
                         ),
                       ),
-                      child: Row(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(Fmt.date(latest.createdAt),
-                                    style: AppText.caption()),
-                                const SizedBox(height: 4),
-                                Text(
-                                  latest.top == null
-                                      ? (latest.hasDanger
-                                          ? 'Ada tanda bahaya'
-                                          : 'Tidak ada risiko signifikan')
-                                      : '${latest.top!.conditionName} • CF ${Fmt.pct(latest.topCf)}',
-                                  style: AppText.bodyMedium(),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  Fmt.date(latest.createdAt),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppText.caption(),
                                 ),
-                              ],
-                            ),
+                              ),
+                              const SizedBox(width: 8),
+                              RiskBadge(level: latest.level),
+                            ],
                           ),
-                          const SizedBox(width: 8),
-                          RiskBadge(level: latest.level),
+                          const SizedBox(height: 6),
+                          Text(
+                            latest.top == null
+                                ? (latest.hasDanger
+                                    ? 'Ada tanda bahaya'
+                                    : 'Tidak ada risiko signifikan')
+                                : '${latest.top!.conditionName} • CF ${Fmt.pct(latest.topCf)}',
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppText.bodyMedium(),
+                          ),
                         ],
                       ),
                     ),
