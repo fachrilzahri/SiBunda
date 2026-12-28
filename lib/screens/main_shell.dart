@@ -17,6 +17,7 @@ class MainShell extends StatefulWidget {
 
 class _MainShellState extends State<MainShell> {
   int _index = 0;
+  final _historyKey = GlobalKey<HistoryScreenState>();
 
   void _go(int i) => setState(() => _index = i);
 
@@ -25,16 +26,20 @@ class _MainShellState extends State<MainShell> {
     return PopScope(
       canPop: _index == 0,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _go(0);
+        if (didPop) return;
+        if (_index == 2 && (_historyKey.currentState?.handleBack() ?? false)) {
+          return;
+        }
+        _go(0);
       },
       child: Scaffold(
         body: IndexedStack(
           index: _index,
-          children: const [
-            HomeScreen(),
-            ScreeningIntroScreen(),
-            HistoryScreen(),
-            EducationScreen(),
+          children: [
+            const HomeScreen(),
+            const ScreeningIntroScreen(),
+            HistoryScreen(key: _historyKey),
+            const EducationScreen(),
           ],
         ),
         bottomNavigationBar: NavigationBar(

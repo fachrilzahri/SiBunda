@@ -13,13 +13,21 @@ class HistoryScreen extends StatefulWidget {
   const HistoryScreen({super.key});
 
   @override
-  State<HistoryScreen> createState() => _HistoryScreenState();
+  State<HistoryScreen> createState() => HistoryScreenState();
 }
 
-class _HistoryScreenState extends State<HistoryScreen> {
+class HistoryScreenState extends State<HistoryScreen> {
   int _filter = 0; // 0 semua, 1 tinggi, 2 sedang, 3 rendah
   bool _selecting = false;
   final Set<String> _selectedIds = {};
+
+  /// Menangani tombol/gestur kembali saat mode pilih aktif.
+  /// Mengembalikan true jika membatalkan mode pilih sehingga tidak pindah tab.
+  bool handleBack() {
+    if (!_selecting) return false;
+    _exitSelection();
+    return true;
+  }
 
   RiskLevel? get _level {
     switch (_filter) {
